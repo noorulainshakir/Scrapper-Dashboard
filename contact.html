@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Scraper Control Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h1>Scraper Control Panel</h1>
+        <button id="refreshBtn">Refresh</button>
+    </nav>
+
+    <div class="layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+    <!-- Core Pages -->
+    <a href="index.html" class="{% if page=='index' %}active{% endif %}">Scrapers</a>
+    <a href="services.html" class="{% if page=='services' %}active{% endif %}">Services</a>
+    <a href="products.html" class="{% if page=='products' %}active{% endif %}">Products</a>
+    <a href="listing.html" class="{% if page=='listing' %}active{% endif %}">Listing</a>
+    <a href="schedules.html" class="{% if page=='schedules' %}active{% endif %}">Schedules</a>
+    <a href="logs.html" class="{% if page=='logs' %}active{% endif %}">Logs</a>
+
+    <hr> <!-- Optional separator -->
+
+    <!-- Forms / User Actions -->
+    <a href="contact.html" class="{% if page=='contact' %}active{% endif %}">Contact</a>
+    <a href="signup.html" class="{% if page=='signup' %}active{% endif %}">Signup</a>
+    <a href="booking.html" class="{% if page=='booking' %}active{% endif %}">Booking</a>
+</aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+            <h2>Contact Us</h2>
+            <form id="contactForm">
+                <label for="name">Name*</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email*</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message*</label>
+                <textarea id="message" name="message" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+            <p id="contactFeedback"></p>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            if(name && email && message){
+                document.getElementById('contactFeedback').textContent = "Message sent successfully!";
+                this.reset();
+            } else {
+                document.getElementById('contactFeedback').textContent = "Please fill all required fields.";
+            }
+        });
+    </script>
+</body>
+</html>

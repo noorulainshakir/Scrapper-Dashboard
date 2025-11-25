@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup - Scraper Control Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Scraper Control Panel</h1>
+        <button id="refreshBtn">Refresh</button>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+    <!-- Core Pages -->
+    <a href="index.html" class="{% if page=='index' %}active{% endif %}">Scrapers</a>
+    <a href="services.html" class="{% if page=='services' %}active{% endif %}">Services</a>
+    <a href="products.html" class="{% if page=='products' %}active{% endif %}">Products</a>
+    <a href="listing.html" class="{% if page=='listing' %}active{% endif %}">Listing</a>
+    <a href="schedules.html" class="{% if page=='schedules' %}active{% endif %}">Schedules</a>
+    <a href="logs.html" class="{% if page=='logs' %}active{% endif %}">Logs</a>
+
+    <hr> <!-- Optional separator -->
+
+    <!-- Forms / User Actions -->
+    <a href="contact.html" class="{% if page=='contact' %}active{% endif %}">Contact</a>
+    <a href="signup.html" class="{% if page=='signup' %}active{% endif %}">Signup</a>
+    <a href="booking.html" class="{% if page=='booking' %}active{% endif %}">Booking</a>
+</aside>
+
+
+        <main class="content">
+            <h2>Signup</h2>
+            <form id="signupForm">
+                <label for="username">Username*</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="email">Email*</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="password">Password*</label>
+                <input type="password" id="password" name="password" required minlength="6">
+
+                <button type="submit">Sign Up</button>
+            </form>
+            <p id="signupFeedback"></p>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if(username && email && password.length >= 6){
+                document.getElementById('signupFeedback').textContent = "Signup successful!";
+                this.reset();
+            } else {
+                document.getElementById('signupFeedback').textContent = "Check your inputs. Password must be at least 6 characters.";
+            }
+        });
+    </script>
+</body>
+</html>

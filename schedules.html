@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedules - Scraper Control Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h1>Scraper Control Panel</h1>
+        <button id="refreshBtn">Refresh</button>
+    </nav>
+
+    <div class="layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <a href="index.html">Scrapers</a>
+            <a href="services.html">Services</a>
+            <a href="products.html">Products</a>
+            <a href="listing.html">Listing</a>
+            <a href="schedules.html" class="active">Schedules</a>
+            <a href="logs.html">Logs</a>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+            <h2>Scheduled Scrapers</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scraper ID</th>
+                        <th>Name</th>
+                        <th>Last Run</th>
+                        <th>Next Run</th>
+                        <th>Frequency</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>001</td>
+                        <td>Ecommerce Scraper</td>
+                        <td>Today 4:20 PM</td>
+                        <td>Today 6:00 PM</td>
+                        <td>Daily</td>
+                    </tr>
+                    <tr>
+                        <td>003</td>
+                        <td>Real Estate Scraper</td>
+                        <td>Today 3:00 PM</td>
+                        <td>Daily at 2:00 AM</td>
+                        <td>Daily</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+</body>
+</html>
