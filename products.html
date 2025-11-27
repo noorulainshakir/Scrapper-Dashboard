@@ -1,51 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products - Scraper Control Panel</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Scraper Control Panel</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <h1>Scraper Control Panel</h1>
-        <button id="refreshBtn">Refresh</button>
-    </nav>
 
-    <div class="layout">
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <a href="index.html">Scrapers</a>
-            <a href="services.html">Services</a>
-            <a href="products.html" class="active">Products</a> <!-- active link -->
-            <a href="listing.html">Listing</a>
-            <a href="schedules.html">Schedules</a>
-            <a href="logs.html">Logs</a>
-        </aside>
+  <!-- NAVBAR -->
+ <nav class="navbar">
+  <h1>Scraper Control Panel</h1>
+  <div class="nav-buttons">
+    <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
+    <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
+  </div>
+</nav>
 
-        <!-- MAIN CONTENT -->
-        <main class="content">
-            <h2>Products</h2>
-            <div class="card-grid">
-                <div class="scraper-card">
-                    <h3>Web Scraper Tool</h3>
-                    <p>Automated scraping software for websites</p>
-                </div>
-                <div class="scraper-card">
-                    <h3>Analytics Dashboard</h3>
-                    <p>View and analyze scraped data easily</p>
-                </div>
-                <div class="scraper-card">
-                    <h3>Custom Scraper Scripts</h3>
-                    <p>Tailored Python scripts for your specific needs</p>
-                </div>
-                <div class="scraper-card">
-                    <h3>Data Visualization</h3>
-                    <p>Interactive charts and reports from scraped data</p>
-                </div>
-            </div>
-        </main>
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="index.html">Scrapers</a>
+      <a href="services.html">Services</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="listing.html">Listing</a>
+      <a href="schedules.html">Schedules</a>
+      <a href="logs.html">Logs</a>
+      <a href="contact.html">Contact</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <h2>Product Scrapers</h2>
+
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Last Run</th>
+            <th>Next Run</th>
+            <th>Controls</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-id="101" data-status="running">
+            <td>101</td>
+            <td>Amazon Scraper</td>
+            <td><span class="status running">Running</span></td>
+            <td>Today 5:00 PM</td>
+            <td class="next-run">Today 7:00 PM</td>
+            <td class="controls">
+              <button class="start-btn" disabled>Start</button>
+              <button class="stop-btn">Stop</button>
+              <button class="schedule-btn">Schedule</button>
+            </td>
+          </tr>
+          <tr data-id="102" data-status="stopped">
+            <td>102</td>
+            <td>eBay Scraper</td>
+            <td><span class="status stopped">Stopped</span></td>
+            <td>Today 2:30 PM</td>
+            <td class="next-run">Tomorrow 9:00 AM</td>
+            <td class="controls">
+              <button class="start-btn">Start</button>
+              <button class="stop-btn" disabled>Stop</button>
+              <button class="schedule-btn">Schedule</button>
+            </td>
+          </tr>
+          <tr data-id="103" data-status="scheduled">
+            <td>103</td>
+            <td>Daraz Scraper</td>
+            <td><span class="status scheduled">Scheduled</span></td>
+            <td>Today 1:00 PM</td>
+            <td class="next-run">Daily at 3:00 AM</td>
+            <td class="controls">
+              <button class="start-btn">Start</button>
+              <button class="stop-btn" disabled>Stop</button>
+              <button class="schedule-btn">Schedule</button>
+            </td>
+          </tr>
+          <tr data-id="104" data-status="failed">
+            <td>104</td>
+            <td>Flipkart Scraper</td>
+            <td><span class="status failed">Failed</span></td>
+            <td>Today 11:15 AM</td>
+            <td class="next-run">--</td>
+            <td class="controls">
+              <button class="start-btn">Start</button>
+              <button class="stop-btn" disabled>Stop</button>
+              <button class="schedule-btn">Schedule</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </main>
+  </div>
+
+  <!-- SCHEDULE MODAL -->
+  <div id="scheduleModal" class="modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong>Schedule scraper</strong>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div>
+            <label>Scraper ID</label>
+            <input id="schedScraperId" type="text" readonly>
+          </div>
+          <div>
+            <label>Name</label>
+            <input id="schedScraperName" type="text" readonly>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Date</label>
+            <input id="schedDate" type="date">
+          </div>
+          <div>
+            <label>Time</label>
+            <input id="schedTime" type="time">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Frequency</label>
+            <select id="schedFreq">
+              <option value="one-time">One-time</option>
+              <option value="hourly">Hourly</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="custom">Custom (cron)</option>
+            </select>
+          </div>
+          <div>
+            <label>Timezone</label>
+            <input id="schedTz" type="text" value="Asia/Karachi" readonly>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Custom cron</label>
+            <input id="schedCron" type="text" placeholder="* * * * *" disabled>
+          </div>
+        </div>
+        <div class="error-msg" id="schedError"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="saveScheduleBtn">Save schedule</button>
+        <button id="cancelScheduleBtn">Cancel</button>
+      </div>
     </div>
+  </div>
+
+  <div id="toast" class="toast">Schedule saved</div>
+
+  <!-- SCRIPT -->
+  <script src="script.js"></script>
 </body>
+
 </html>

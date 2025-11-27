@@ -4,16 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logs - Scraper Control Panel</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <!-- NAVBAR -->
-    <nav class="navbar">
-        <h1>Scraper Control Panel</h1>
-        <button id="refreshBtn">Refresh</button>
-    </nav>
+ <nav class="navbar">
+  <h1>Scraper Control Panel</h1>
+  <div class="nav-buttons">
+    <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
+    <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
+  </div>
+</nav>
 
     <div class="layout">
+
         <!-- SIDEBAR -->
         <aside class="sidebar">
             <a href="index.html">Scrapers</a>
@@ -22,12 +27,15 @@
             <a href="listing.html">Listing</a>
             <a href="schedules.html">Schedules</a>
             <a href="logs.html" class="active">Logs</a>
+            <a href="contact.html">Contact</a>
+          
         </aside>
 
         <!-- MAIN CONTENT -->
         <main class="content">
             <h2>Scraper Logs</h2>
-            <table>
+
+            <table class="styled-table">
                 <thead>
                     <tr>
                         <th>Scraper ID</th>
@@ -35,33 +43,32 @@
                         <th>Status</th>
                         <th>Timestamp</th>
                         <th>Error</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>001</td>
-                        <td>Ecommerce Scraper</td>
-                        <td>Completed</td>
-                        <td>Today 4:20 PM</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>002</td>
-                        <td>News Scraper</td>
-                        <td>Failed</td>
-                        <td>Today 3:50 PM</td>
-                        <td>Timeout Error</td>
-                    </tr>
-                    <tr>
-                        <td>003</td>
-                        <td>Real Estate Scraper</td>
-                        <td>Completed</td>
-                        <td>Today 3:00 PM</td>
-                        <td>-</td>
-                    </tr>
+                <tbody id="logsTableBody">
+                    <!-- Rows populated by JS -->
                 </tbody>
             </table>
         </main>
+
     </div>
+
+    <!-- LOG MODAL -->
+    <div id="logModal" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <strong>Scraper Log Details</strong>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Log details populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button id="closeLogModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

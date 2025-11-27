@@ -1,50 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scraper Control Panel</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scraper Control Panel</title>
+  <link rel="stylesheet" href="style.css">
 
+</head>
 <body>
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <h1>Scraper Control Panel</h1>
-        <button id="refreshBtn">Refresh</button>
-    </nav>
-
-    <div class="layout">
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <a href="index.html" class="active">Scrapers</a>
-            <a href="services.html">Services</a>
-            <a href="products.html">Products</a>
-            <a href="listing.html">Listing</a>
-            <a href="schedules.html">Schedules</a>
-            <a href="logs.html">Logs</a>
-            <a href="contact.html">Contact</a>
-            <a href="signup.html">Signup</a>
-            <a href="booking.html">Booking</a>
-        </aside>
-
-        <!-- MAIN CONTENT -->
-        <main class="content">
-            <h2>All Scrapers</h2>
-
-            <div class="scraper-table" id="scraperList">
-
-                <!-- Dynamic cards will be inserted by JavaScript -->
-
-            </div>
-        </main>
-    </div>
+  
+ <!-- NAVBAR -->
+<nav class="navbar">
+  <h1>Scraper Control Panel</h1>
+  <div class="nav-buttons">
+    <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
+    <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
+  </div>
+</nav>
 
 
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="index.html" class="active">Scrapers</a>
+      <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
+      <a href="listing.html">Listing</a>
+      <a href="schedules.html">Schedules</a>
+      <a href="logs.html">Logs</a>
+      <a href="contact.html">Contact</a>
+      <!-- Book and Sign Up removed from sidebar -->
+    </aside>
 
-    <script src="script.js"></script>
+    <!-- MAIN CONTENT -->
+    <main class="content">
+      <h2>All Scrapers</h2>
+
+      <div class="scraper-table" id="scraperList">
+
+        <div class="scraper-row" data-id="001" data-status="running">
+          <p><strong>ID:</strong> 001</p>
+          <p><strong>Name:</strong> Ecommerce Scraper</p>
+          <p><strong>Last Run:</strong> Today 4:20 PM</p>
+          <p><strong>Next Run:</strong> Today 6:00 PM</p>
+          <span class="status running">Running</span>
+          <div class="controls">
+            <button class="start-btn" disabled>Start</button>
+            <button class="stop-btn">Stop</button>
+          </div>
+        </div>
+
+        <div class="scraper-row" data-id="002" data-status="stopped">
+          <p><strong>ID:</strong> 002</p>
+          <p><strong>Name:</strong> News Scraper</p>
+          <p><strong>Last Run:</strong> Today 3:00 PM</p>
+          <p><strong>Next Run:</strong> Tomorrow 2:00 PM</p>
+          <span class="status stopped">Stopped</span>
+          <div class="controls">
+            <button class="start-btn">Start</button>
+            <button class="stop-btn" disabled>Stop</button>
+          </div>
+        </div>
+
+        <div class="scraper-row" data-id="003" data-status="scheduled">
+          <p><strong>ID:</strong> 003</p>
+          <p><strong>Name:</strong> Real Estate Scraper</p>
+          <p><strong>Last Run:</strong> Today 3:00 PM</p>
+          <p><strong>Next Run:</strong> Daily at 2:00 AM</p>
+          <span class="status scheduled">Scheduled</span>
+          <div class="controls">
+            <button class="start-btn">Start</button>
+            <button class="stop-btn" disabled>Stop</button>
+          </div>
+        </div>
+
+        <div class="scraper-row" data-id="004" data-status="failed">
+          <p><strong>ID:</strong> 004</p>
+          <p><strong>Name:</strong> Finance Scraper</p>
+          <p><strong>Last Run:</strong> Today 1:10 PM</p>
+          <p><strong>Next Run:</strong> --</p>
+          <span class="status failed">Failed</span>
+          <div class="controls">
+            <button class="start-btn">Start</button>
+            <button class="stop-btn" disabled>Stop</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
 </body>
-
 </html>

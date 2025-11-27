@@ -1,46 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Services - Scraper Control Panel</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
     <!-- NAVBAR -->
-    <nav class="navbar">
-        <h1>Scraper Control Panel</h1>
-        <button id="refreshBtn">Refresh</button>
-    </nav>
+  <nav class="navbar">
+  <h1>Scraper Control Panel</h1>
+  <div class="nav-buttons">
+    <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
+    <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
+  </div>
+</nav>
 
     <div class="layout">
+
         <!-- SIDEBAR -->
         <aside class="sidebar">
             <a href="index.html">Scrapers</a>
             <a href="services.html" class="active">Services</a>
             <a href="products.html">Products</a>
-            <a href="#">Schedules</a>
-            <a href="#">Logs</a>
+            <a href="listing.html">Listing</a>
+            <a href="schedules.html">Schedules</a>
+            <a href="logs.html">Logs</a>
+            <a href="contact.html">Contact</a>
         </aside>
 
         <!-- MAIN CONTENT -->
         <main class="content">
-            <h2>Our Services</h2>
-            <div class="card-grid">
-                <div class="scraper-card">
-                    <h3>Data Cleaning</h3>
-                    <p>Automated data cleaning for scrapers</p>
-                </div>
-                <div class="scraper-card">
-                    <h3>Data Analysis</h3>
-                    <p>Analysis and reporting of scraped data</p>
-                </div>
-                <div class="scraper-card">
-                    <h3>Custom Scraping</h3>
-                    <p>Tailored scraping solutions for clients</p>
-                </div>
-            </div>
+            <h2>Service Scrapers</h2>
+
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Service Name</th>
+                        <th>Status</th>
+                        <th>Last Run</th>
+                        <th>Next Run</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>201</td>
+                        <td>Web Hosting Service</td>
+                        <td><span class="status running">Running</span></td>
+                        <td>Today 4:20 PM</td>
+                        <td>Today 6:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>202</td>
+                        <td>Cloud Storage Service</td>
+                        <td><span class="status stopped">Stopped</span></td>
+                        <td>Today 3:00 PM</td>
+                        <td>Tomorrow 2:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>203</td>
+                        <td>Real Estate Service</td>
+                        <td><span class="status scheduled">Scheduled</span></td>
+                        <td>Today 3:00 PM</td>
+                        <td>Daily at 2:00 AM</td>
+                    </tr>
+                    <tr>
+                        <td>204</td>
+                        <td>Finance Service</td>
+                        <td><span class="status failed">Failed</span></td>
+                        <td>Today 1:10 PM</td>
+                        <td>--</td>
+                    </tr>
+                </tbody>
+            </table>
+
         </main>
+
     </div>
+
 </body>
+
 </html>

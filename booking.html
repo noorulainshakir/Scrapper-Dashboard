@@ -1,72 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Service - Scraper Control Panel</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Booking - Scraper Control Panel</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
     <nav class="navbar">
-        <h1>Scraper Control Panel</h1>
-        <button id="refreshBtn">Refresh</button>
-    </nav>
+  <h1>Scraper Control Panel</h1>
+  <div class="nav-buttons">
+    <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
+    <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
+  </div>
+</nav>
 
     <div class="layout">
-       <aside class="sidebar">
-    <!-- Core Pages -->
-    <a href="index.html" class="{% if page=='index' %}active{% endif %}">Scrapers</a>
-    <a href="services.html" class="{% if page=='services' %}active{% endif %}">Services</a>
-    <a href="products.html" class="{% if page=='products' %}active{% endif %}">Products</a>
-    <a href="listing.html" class="{% if page=='listing' %}active{% endif %}">Listing</a>
-    <a href="schedules.html" class="{% if page=='schedules' %}active{% endif %}">Schedules</a>
-    <a href="logs.html" class="{% if page=='logs' %}active{% endif %}">Logs</a>
 
-    <hr> <!-- Optional separator -->
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <!-- Core Pages -->
+            <a href="index.html">Scrapers</a>
+            <a href="services.html">Services</a>
+            <a href="products.html">Products</a>
+            <a href="listing.html">Listing</a>
+            <a href="schedules.html">Schedules</a>
+            <a href="logs.html">Logs</a>
 
-    <!-- Forms / User Actions -->
-    <a href="contact.html" class="{% if page=='contact' %}active{% endif %}">Contact</a>
-    <a href="signup.html" class="{% if page=='signup' %}active{% endif %}">Signup</a>
-    <a href="booking.html" class="{% if page=='booking' %}active{% endif %}">Booking</a>
-</aside>
+            <hr> <!-- Separator -->
 
+            <!-- Forms / User Actions -->
+            <a href="contact.html">Contact</a>
+         
+        </aside>
 
+        <!-- MAIN CONTENT -->
         <main class="content">
-            <h2>Book a Service</h2>
-            <form id="bookingForm">
-                <label for="service">Select Service*</label>
-                <select id="service" required>
-                    <option value="">--Choose--</option>
-                    <option value="scraper">Scraper Setup</option>
-                    <option value="listing">Listing Service</option>
-                </select>
+            <h2>Schedule a Scraper Task</h2>
 
-                <label for="date">Date*</label>
-                <input type="date" id="date" required>
+            <div class="form-container">
+                <form id="bookingForm" class="styled-form">
+                    <label for="service">Select Task*</label>
+                    <select id="service" required>
+                        <option value="">--Choose--</option>
+                        <option value="scraper">Scraper Setup</option>
+                        <option value="listing">Listing Service</option>
+                    </select>
 
-                <label for="time">Time*</label>
-                <input type="time" id="time" required>
+                    <label for="date">Preferred Date*</label>
+                    <input type="date" id="date" required>
 
-                <button type="submit">Book Now</button>
-            </form>
-            <p id="bookingFeedback"></p>
+                    <label for="time">Preferred Time*</label>
+                    <input type="time" id="time" required>
+
+                    <button type="submit" class="btn-primary">Schedule Task</button>
+                </form>
+            </div>
+
+            <p id="bookingFeedback" class="feedback"></p>
         </main>
+
     </div>
 
     <script>
-        document.getElementById('bookingForm').addEventListener('submit', function(e){
+        document.getElementById('bookingForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const service = document.getElementById('service').value;
             const date = document.getElementById('date').value;
             const time = document.getElementById('time').value;
+            const feedbackEl = document.getElementById('bookingFeedback');
 
-            if(service && date && time){
-                document.getElementById('bookingFeedback').textContent = `Booked ${service} on ${date} at ${time}!`;
+            if (service && date && time) {
+                feedbackEl.textContent = `Task "${service}" scheduled on ${date} at ${time}.`;
+                feedbackEl.className = "feedback success";
                 this.reset();
             } else {
-                document.getElementById('bookingFeedback').textContent = "Please fill all required fields.";
+                feedbackEl.textContent = "Please fill all required fields.";
+                feedbackEl.className = "feedback error";
             }
         });
     </script>
+
 </body>
 </html>
