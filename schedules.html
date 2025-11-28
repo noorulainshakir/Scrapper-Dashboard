@@ -6,18 +6,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Schedules - Scraper Control Panel</title>
   <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
- <nav class="navbar">
-  <h1>Scraper Control Panel</h1>
-  <div class="nav-buttons">
-    <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
-    <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
-  </div>
-</nav>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h1>Scraper Control Panel</h1>
+
+    <!-- Hamburger icon for mobile -->
+    <div class="hamburger" onclick="toggleMenu()">
+      ☰
+    </div>
+
+    <!-- Buttons -->
+    <div class="nav-buttons" id="navMenu">
+      <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
+      <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
+    </div>
+  </nav>
+
+  <!-- ⭐ ADD THIS (layout wrapper) -->
   <div class="layout">
 
     <!-- SIDEBAR -->
@@ -34,81 +43,82 @@
     <!-- MAIN CONTENT -->
     <main class="content">
       <h2>Scheduled Scrapers</h2>
-
-      <table class="styled-table">
-        <thead>
-          <tr>
-            <th>Scraper ID</th>
-            <th>Name</th>
-            <th>Last Run</th>
-            <th>Next Run</th>
-            <th>Frequency</th>
-            <th>Status</th>
-            <th>Controls</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-id="001" data-status="running">
-            <td>001</td>
-            <td>Ecommerce Scraper</td>
-            <td>Today 4:20 PM</td>
-            <td class="next-run">Today 6:00 PM</td>
-            <td class="frequency">Daily</td>
-            <td><span class="status running">Running</span></td>
-            <td class="controls">
-              <button class="start-btn" disabled>Start</button>
-              <button class="stop-btn">Stop</button>
-              <button class="edit-schedule-btn">Edit</button>
-              <button class="remove-schedule-btn">Remove</button>
-            </td>
-          </tr>
-          <tr data-id="002" data-status="stopped">
-            <td>002</td>
-            <td>News Scraper</td>
-            <td>Today 3:00 PM</td>
-            <td class="next-run">Tomorrow 2:00 PM</td>
-            <td class="frequency">Daily</td>
-            <td><span class="status stopped">Stopped</span></td>
-            <td class="controls">
-              <button class="start-btn">Start</button>
-              <button class="stop-btn" disabled>Stop</button>
-              <button class="edit-schedule-btn">Edit</button>
-              <button class="remove-schedule-btn">Remove</button>
-            </td>
-          </tr>
-          <tr data-id="003" data-status="scheduled">
-            <td>003</td>
-            <td>Real Estate Scraper</td>
-            <td>Today 3:00 PM</td>
-            <td class="next-run">Daily at 2:00 AM</td>
-            <td class="frequency">Daily</td>
-            <td><span class="status scheduled">Scheduled</span></td>
-            <td class="controls">
-              <button class="start-btn">Start</button>
-              <button class="stop-btn" disabled>Stop</button>
-              <button class="edit-schedule-btn">Edit</button>
-              <button class="remove-schedule-btn">Remove</button>
-            </td>
-          </tr>
-          <tr data-id="004" data-status="failed">
-            <td>004</td>
-            <td>Finance Scraper</td>
-            <td>Today 1:10 PM</td>
-            <td class="next-run">--</td>
-            <td class="frequency">Hourly</td>
-            <td><span class="status failed">Failed</span></td>
-            <td class="controls">
-              <button class="start-btn">Start</button>
-              <button class="stop-btn" disabled>Stop</button>
-              <button class="edit-schedule-btn">Edit</button>
-              <button class="remove-schedule-btn">Remove</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
+      <div class="table-wrapper">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Scraper ID</th>
+              <th>Name</th>
+              <th>Last Run</th>
+              <th>Next Run</th>
+              <th>Frequency</th>
+              <th>Status</th>
+              <th>Controls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-id="001" data-status="running">
+              <td>001</td>
+              <td>Ecommerce Scraper</td>
+              <td>Today 4:20 PM</td>
+              <td class="next-run">Today 6:00 PM</td>
+              <td class="frequency">Daily</td>
+              <td><span class="status running">Running</span></td>
+              <td class="controls">
+                <button class="start-btn" disabled>Start</button>
+                <button class="stop-btn">Stop</button>
+                <button class="edit-schedule-btn">Edit</button>
+                <button class="remove-schedule-btn">Remove</button>
+              </td>
+            </tr>
+            <tr data-id="002" data-status="stopped">
+              <td>002</td>
+              <td>News Scraper</td>
+              <td>Today 3:00 PM</td>
+              <td class="next-run">Tomorrow 2:00 PM</td>
+              <td class="frequency">Daily</td>
+              <td><span class="status stopped">Stopped</span></td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="edit-schedule-btn">Edit</button>
+                <button class="remove-schedule-btn">Remove</button>
+              </td>
+            </tr>
+            <tr data-id="003" data-status="scheduled">
+              <td>003</td>
+              <td>Real Estate Scraper</td>
+              <td>Today 3:00 PM</td>
+              <td class="next-run">Daily at 2:00 AM</td>
+              <td class="frequency">Daily</td>
+              <td><span class="status scheduled">Scheduled</span></td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="edit-schedule-btn">Edit</button>
+                <button class="remove-schedule-btn">Remove</button>
+              </td>
+            </tr>
+            <tr data-id="004" data-status="failed">
+              <td>004</td>
+              <td>Finance Scraper</td>
+              <td>Today 1:10 PM</td>
+              <td class="next-run">--</td>
+              <td class="frequency">Hourly</td>
+              <td><span class="status failed">Failed</span></td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="edit-schedule-btn">Edit</button>
+                <button class="remove-schedule-btn">Remove</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </main>
-  </div>
+
+  </div> <!-- ⭐ CORRECT CLOSING -->
 
   <!-- SCHEDULE MODAL -->
   <div id="scheduleModal" class="modal">
@@ -172,6 +182,13 @@
 
   <!-- SCRIPT -->
   <script src="script.js"></script>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navMenu").classList.toggle("active");
+    }
+  </script>
+
 </body>
 
 </html>

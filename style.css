@@ -1,12 +1,12 @@
 /* RESET */
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: Arial;
 }
 
-body{
+body {
     background: #f4f4f4;
 }
 
@@ -18,7 +18,8 @@ body{
     padding: 12px 25px;
     background: linear-gradient(90deg, #48424f, #2575fc);
     color: white;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    position: relative;
 }
 
 .navbar h1 {
@@ -26,13 +27,21 @@ body{
     font-size: 24px;
 }
 
-/* Navbar buttons container */
+/* Hamburger menu (hidden desktop view) */
+.hamburger {
+    font-size: 28px;
+    cursor: pointer;
+    display: none;
+    user-select: none;
+}
+
+/* Buttons container */
 .nav-buttons {
     display: flex;
     gap: 10px;
 }
 
-/* Navbar buttons styling */
+/* Navbar button style */
 .nav-buttons button {
     padding: 10px 20px;
     border: none;
@@ -42,42 +51,73 @@ body{
     transition: 0.3s all;
 }
 
-/* Individual buttons colors */
 .book-btn {
-    background: #ff6b6b; /* Red-ish for Book */
+    background: #ff6b6b;
     color: white;
 }
 
 .signup-btn {
-    background: #1dd1a1; /* Green-ish for Sign Up */
+    background: #1dd1a1;
     color: white;
 }
 
-/* Hover effect */
 .nav-buttons button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
 }
 
-/* Layout adjustment */
+/* ---------- RESPONSIVE PART ---------- */
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+        /* Show hamburger on mobile */
+    }
+
+    .nav-buttons {
+        display: none;
+        /* Hide buttons initially */
+        flex-direction: column;
+        gap: 15px;
+        background: rgba(0, 0, 0, 0.25);
+        padding: 15px;
+        position: absolute;
+        right: 20px;
+        top: 65px;
+        width: 150px;
+        border-radius: 12px;
+        backdrop-filter: blur(5px);
+    }
+
+    /* When menu opens */
+    .nav-buttons.active {
+        display: flex;
+    }
+}
+
+/* ----------------- SIDEBAR FIX ----------------- */
+
 .layout {
     display: flex;
 }
 
-/* Sidebar styling remains the same except Book & Sign Up links removed */
+/* Sidebar restored */
 .sidebar {
-    width: 200px;
+    width: 220px;
     background: #f4f4f4;
     padding: 20px;
+    height: 100vh;
+    border-right: 2px solid #ddd;
 }
 
 .sidebar a {
     display: block;
-    padding: 10px;
-    color: #333;
+    padding: 12px 15px;
     text-decoration: none;
-    margin-bottom: 5px;
-    border-radius: 5px;
+    color: #333;
+    font-size: 15px;
+    margin-bottom: 8px;
+    border-radius: 6px;
     transition: 0.3s;
 }
 
@@ -90,10 +130,33 @@ body{
     color: white;
 }
 
+/* Main content should sit right of sidebar */
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+
+/* ------------- MOBILE SIDEBAR OPTIONAL HIDE ------------- */
+
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 2px solid #ddd;
+    }
+}
+
+
 
 
 /* MAIN CONTENT */
-.content{
+.content {
     flex: 1;
     padding: 20px;
 }
@@ -118,14 +181,14 @@ body{
     background: #fff;
     padding: 20px;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     border-left: 5px solid #1abc9c;
     transition: 0.3s;
 }
 
 .scraper-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .scraper-card h3 {
@@ -140,17 +203,19 @@ body{
 }
 
 
-.status{
+.status {
     font-weight: bold;
 }
 
-.status.running{
+.status.running {
     color: green;
 }
-.status.stopped{
+
+.status.stopped {
     color: red;
 }
-.status.scheduled{
+
+.status.scheduled {
     color: blue;
 }
 
@@ -173,7 +238,7 @@ body{
 }
 
 
-.disabled{
+.disabled {
     opacity: 0.5;
     pointer-events: none;
 }
@@ -208,10 +273,11 @@ table {
     background: #fff;
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-th, td {
+th,
+td {
     padding: 12px;
     text-align: left;
     border-bottom: 1px solid #ddd;
@@ -238,14 +304,14 @@ tr:hover {
     background: #fff;
     padding: 20px;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     border-left: 5px solid #1abc9c;
     transition: 0.3s;
 }
 
 .info-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .info-card h3 {
@@ -266,7 +332,7 @@ tr:hover {
     background: #fff;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .styled-table thead tr {
@@ -275,7 +341,8 @@ tr:hover {
     text-align: left;
 }
 
-.styled-table th, .styled-table td {
+.styled-table th,
+.styled-table td {
     padding: 12px 15px;
     font-size: 14px;
 }
@@ -306,57 +373,96 @@ tr:hover {
 
 
 /* Status colors */
-.status.running { color: green; font-weight: bold; }
-.status.stopped { color: grey; font-weight: bold; }
-.status.scheduled { color: blue; font-weight: bold; }
-.status.failed { color: red; font-weight: bold; }
+.status.running {
+    color: green;
+    font-weight: bold;
+}
+
+.status.stopped {
+    color: grey;
+    font-weight: bold;
+}
+
+.status.scheduled {
+    color: blue;
+    font-weight: bold;
+}
+
+.status.failed {
+    color: red;
+    font-weight: bold;
+}
 
 /* Buttons */
 .controls {
-  margin-top: 8px;
+    margin-top: 8px;
 }
+
 .controls button {
-  padding: 5px 10px;
-  margin-right: 5px;
-  cursor: pointer;
+    padding: 5px 10px;
+    margin-right: 5px;
+    cursor: pointer;
 }
+
 .controls button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 /* Loading state */
 .status.loading {
-  color: orange;
-  font-style: italic;
-  font-weight: bold;
+    color: orange;
+    font-style: italic;
+    font-weight: bold;
 }
 
 
 
 .modal {
-  display: none; /* hidden by default */
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: #fff;
-  border: 1px solid #ccc;
-  padding: 20px;
-  z-index: 1000;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    display: none;
+    /* hidden by default */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 20px;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .modal.modal-open {
-  display: block; /* show when modal-open class added */
+    display: block;
+    /* show when modal-open class added */
 }
 
 
 /* Status Colors */
-.status.running { background-color: #2ecc71; color: #fff; }   /* Green */
-.status.failed { background-color: #e74c3c; color: #fff; }    /* Red */
-.status.stopped { background-color: #95a5a6; color: #fff; }   /* Grey */
-.status.scheduled { background-color: #3498db; color: #fff; } /* Blue */
+.status.running {
+    background-color: #2ecc71;
+    color: #fff;
+}
+
+/* Green */
+.status.failed {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+/* Red */
+.status.stopped {
+    background-color: #95a5a6;
+    color: #fff;
+}
+
+/* Grey */
+.status.scheduled {
+    background-color: #3498db;
+    color: #fff;
+}
+
+/* Blue */
 
 /* LOGS TABLE SPECIFIC */
 .styled-table tbody tr {
@@ -379,7 +485,7 @@ tr:hover {
     border-radius: 10px;
     width: 90%;
     max-width: 600px;
-    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
     z-index: 1000;
 }
 
@@ -433,11 +539,30 @@ tr:hover {
     min-width: 80px;
 }
 
-.status.running { background-color: #2ecc71; color: #fff; }
-.status.failed { background-color: #e74c3c; color: #fff; }
-.status.stopped { background-color: #95a5a6; color: #fff; }
-.status.scheduled { background-color: #3498db; color: #fff; }
-.status.completed { background-color: #27ae60; color: #fff; }
+.status.running {
+    background-color: #2ecc71;
+    color: #fff;
+}
+
+.status.failed {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+.status.stopped {
+    background-color: #95a5a6;
+    color: #fff;
+}
+
+.status.scheduled {
+    background-color: #3498db;
+    color: #fff;
+}
+
+.status.completed {
+    background-color: #27ae60;
+    color: #fff;
+}
 
 /* VIEW LOG BUTTON */
 .view-log-btn {
@@ -460,15 +585,19 @@ tr:hover {
     padding: 20px;
     display: flex;
     flex-direction: column;
-    align-items: center; /* horizontal center */
+    align-items: center;
+    /* horizontal center */
 }
 
 /* FORM CONTAINER - vertical & horizontal center */
 .form-container {
     display: flex;
-    justify-content: center; /* horizontal center */
-    align-items: center;     /* vertical center */
-    height: calc(100vh - 120px); /* adjust for navbar + heading */
+    justify-content: center;
+    /* horizontal center */
+    align-items: center;
+    /* vertical center */
+    height: calc(100vh - 120px);
+    /* adjust for navbar + heading */
     width: 100%;
 }
 
@@ -480,7 +609,7 @@ tr:hover {
     background: #fff;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     max-width: 500px;
     width: 100%;
 }
@@ -537,4 +666,35 @@ tr:hover {
 
 .feedback.error {
     color: red;
+}
+
+/* ---------- TABLE SCROLL WRAPPER FOR RESPONSIVE ---------- */
+
+/* Wrap all tables in a container to allow horizontal scroll on small screens */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    /* horizontal scroll */
+    -webkit-overflow-scrolling: touch;
+    /* smooth scroll on mobile */
+}
+
+/* Ensure tables take full width inside wrapper */
+.table-wrapper table {
+    width: 100%;
+    min-width: 600px;
+    /* adjust minimum width as needed for smaller screens */
+}
+
+/* Optional: add some padding below for spacing */
+.table-wrapper {
+    margin-bottom: 20px;
+}
+
+/* RESPONSIVE MEDIA QUERY */
+@media (max-width: 768px) {
+    .table-wrapper table {
+        width: max-content;
+        /* table width based on content */
+    }
 }

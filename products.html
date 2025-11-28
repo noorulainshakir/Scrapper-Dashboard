@@ -11,13 +11,20 @@
 <body>
 
   <!-- NAVBAR -->
- <nav class="navbar">
-  <h1>Scraper Control Panel</h1>
-  <div class="nav-buttons">
-    <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
-    <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
-  </div>
-</nav>
+  <nav class="navbar">
+    <h1>Scraper Control Panel</h1>
+
+    <!-- Hamburger icon for mobile -->
+    <div class="hamburger" onclick="toggleMenu()">
+      ☰
+    </div>
+
+    <!-- Buttons -->
+    <div class="nav-buttons" id="navMenu">
+      <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
+      <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
+    </div>
+  </nav>
 
   <div class="layout">
 
@@ -36,70 +43,70 @@
     <main class="content">
 
       <h2>Product Scrapers</h2>
-
-      <table class="styled-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Status</th>
-            <th>Last Run</th>
-            <th>Next Run</th>
-            <th>Controls</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-id="101" data-status="running">
-            <td>101</td>
-            <td>Amazon Scraper</td>
-            <td><span class="status running">Running</span></td>
-            <td>Today 5:00 PM</td>
-            <td class="next-run">Today 7:00 PM</td>
-            <td class="controls">
-              <button class="start-btn" disabled>Start</button>
-              <button class="stop-btn">Stop</button>
-              <button class="schedule-btn">Schedule</button>
-            </td>
-          </tr>
-          <tr data-id="102" data-status="stopped">
-            <td>102</td>
-            <td>eBay Scraper</td>
-            <td><span class="status stopped">Stopped</span></td>
-            <td>Today 2:30 PM</td>
-            <td class="next-run">Tomorrow 9:00 AM</td>
-            <td class="controls">
-              <button class="start-btn">Start</button>
-              <button class="stop-btn" disabled>Stop</button>
-              <button class="schedule-btn">Schedule</button>
-            </td>
-          </tr>
-          <tr data-id="103" data-status="scheduled">
-            <td>103</td>
-            <td>Daraz Scraper</td>
-            <td><span class="status scheduled">Scheduled</span></td>
-            <td>Today 1:00 PM</td>
-            <td class="next-run">Daily at 3:00 AM</td>
-            <td class="controls">
-              <button class="start-btn">Start</button>
-              <button class="stop-btn" disabled>Stop</button>
-              <button class="schedule-btn">Schedule</button>
-            </td>
-          </tr>
-          <tr data-id="104" data-status="failed">
-            <td>104</td>
-            <td>Flipkart Scraper</td>
-            <td><span class="status failed">Failed</span></td>
-            <td>Today 11:15 AM</td>
-            <td class="next-run">--</td>
-            <td class="controls">
-              <button class="start-btn">Start</button>
-              <button class="stop-btn" disabled>Stop</button>
-              <button class="schedule-btn">Schedule</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
+      <div class="table-wrapper">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Status</th>
+              <th>Last Run</th>
+              <th>Next Run</th>
+              <th>Controls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-id="101" data-status="running">
+              <td>101</td>
+              <td>Amazon Scraper</td>
+              <td><span class="status running">Running</span></td>
+              <td>Today 5:00 PM</td>
+              <td class="next-run">Today 7:00 PM</td>
+              <td class="controls">
+                <button class="start-btn" disabled>Start</button>
+                <button class="stop-btn">Stop</button>
+                <button class="schedule-btn">Schedule</button>
+              </td>
+            </tr>
+            <tr data-id="102" data-status="stopped">
+              <td>102</td>
+              <td>eBay Scraper</td>
+              <td><span class="status stopped">Stopped</span></td>
+              <td>Today 2:30 PM</td>
+              <td class="next-run">Tomorrow 9:00 AM</td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="schedule-btn">Schedule</button>
+              </td>
+            </tr>
+            <tr data-id="103" data-status="scheduled">
+              <td>103</td>
+              <td>Daraz Scraper</td>
+              <td><span class="status scheduled">Scheduled</span></td>
+              <td>Today 1:00 PM</td>
+              <td class="next-run">Daily at 3:00 AM</td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="schedule-btn">Schedule</button>
+              </td>
+            </tr>
+            <tr data-id="104" data-status="failed">
+              <td>104</td>
+              <td>Flipkart Scraper</td>
+              <td><span class="status failed">Failed</span></td>
+              <td>Today 11:15 AM</td>
+              <td class="next-run">--</td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="schedule-btn">Schedule</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </main>
   </div>
 
@@ -165,6 +172,11 @@
 
   <!-- SCRIPT -->
   <script src="script.js"></script>
+  <script>
+    function toggleMenu() {
+      document.getElementById("navMenu").classList.toggle("active");
+    }
+  </script>
 </body>
 
 </html>

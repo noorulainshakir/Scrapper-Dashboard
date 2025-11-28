@@ -1,21 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logs - Scraper Control Panel</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- NAVBAR -->
- <nav class="navbar">
-  <h1>Scraper Control Panel</h1>
-  <div class="nav-buttons">
-    <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
-    <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
-  </div>
-</nav>
+    <nav class="navbar">
+        <h1>Scraper Control Panel</h1>
+
+        <!-- Hamburger icon for mobile -->
+        <div class="hamburger" onclick="toggleMenu()">
+            ☰
+        </div>
+
+        <!-- Buttons -->
+        <div class="nav-buttons" id="navMenu">
+            <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
+            <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
+        </div>
+    </nav>
 
     <div class="layout">
 
@@ -28,28 +37,29 @@
             <a href="schedules.html">Schedules</a>
             <a href="logs.html" class="active">Logs</a>
             <a href="contact.html">Contact</a>
-          
+
         </aside>
 
         <!-- MAIN CONTENT -->
         <main class="content">
             <h2>Scraper Logs</h2>
-
-            <table class="styled-table">
-                <thead>
-                    <tr>
-                        <th>Scraper ID</th>
-                        <th>Name</th>
-                        <th>Status</th>
-                        <th>Timestamp</th>
-                        <th>Error</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="logsTableBody">
-                    <!-- Rows populated by JS -->
-                </tbody>
-            </table>
+            <div class="table-wrapper">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>Scraper ID</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                            <th>Error</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logsTableBody">
+                        <!-- Rows populated by JS -->
+                    </tbody>
+                </table>
+            </div>
         </main>
 
     </div>
@@ -68,7 +78,12 @@
             </div>
         </div>
     </div>
-
+    <script>
+        function toggleMenu() {
+            document.getElementById("navMenu").classList.toggle("active");
+        }
+    </script>
     <script src="script.js"></script>
 </body>
+
 </html>

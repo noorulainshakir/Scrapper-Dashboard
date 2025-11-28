@@ -11,13 +11,20 @@
 <body>
 
     <!-- NAVBAR -->
-   <nav class="navbar">
-  <h1>Scraper Control Panel</h1>
-  <div class="nav-buttons">
-    <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
-    <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
-  </div>
-</nav>
+    <nav class="navbar">
+        <h1>Scraper Control Panel</h1>
+
+        <!-- Hamburger icon for mobile -->
+        <div class="hamburger" onclick="toggleMenu()">
+            ☰
+        </div>
+
+        <!-- Buttons -->
+        <div class="nav-buttons" id="navMenu">
+            <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
+            <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
+        </div>
+    </nav>
 
     <div class="layout">
 
@@ -35,7 +42,7 @@
 
             <!-- Forms / User Actions -->
             <a href="contact.html" class="active">Contact</a>
-        
+
         </aside>
 
         <!-- MAIN CONTENT -->
@@ -79,6 +86,11 @@
             }
         });
     </script>
-
+    <script>
+        function toggleMenu() {
+            document.getElementById("navMenu").classList.toggle("active");
+        }
+    </script>
 </body>
+
 </html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,17 +8,26 @@
   <link rel="stylesheet" href="style.css">
 
 </head>
+
 <body>
 
-  
- <!-- NAVBAR -->
-<nav class="navbar">
-  <h1>Scraper Control Panel</h1>
-  <div class="nav-buttons">
-    <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
-    <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
-  </div>
-</nav>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h1>Scraper Control Panel</h1>
+
+    <!-- Hamburger icon for mobile -->
+    <div class="hamburger" onclick="toggleMenu()">
+      ☰
+    </div>
+
+    <!-- Buttons -->
+    <div class="nav-buttons" id="navMenu">
+      <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
+      <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
+    </div>
+  </nav>
+
 
 
   <div class="layout">
@@ -91,6 +101,13 @@
     </main>
   </div>
 
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navMenu").classList.toggle("active");
+    }
+  </script>
   <script src="script.js"></script>
 </body>
+
 </html>
