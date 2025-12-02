@@ -2,98 +2,207 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services - Scraper Control Panel</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - Scraper Control Panel</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <h1>Scraper Control Panel</h1>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h1>Scraper Control Panel</h1>
+  </nav>
 
-        <!-- Hamburger icon for mobile -->
-        <div class="hamburger" onclick="toggleMenu()">
-            ☰
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <a href="index.html">Scrapers</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="schedules.html">Schedules</a>
+      <a href="logs.html">Logs</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+      <h2>Scraper Services</h2>
+      <div class="table-wrapper">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Status</th>
+              <th>Last Run</th>
+              <th>Next Run</th>
+              <th>Controls</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Luxottica services -->
+            <tr data-id="001" data-status="stopped">
+              <td>001</td>
+              <td>Luxottica – NocoDB → Wink Inventory Sync</td>
+              <td><span class="status stopped">Stopped</span></td>
+              <td>Not Available</td>
+              <td class="next-run">Not Scheduled</td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="schedule-btn">Schedule</button>
+                <button class="view-log-btn">View Logs</button>
+              </td>
+            </tr>
+            <tr data-id="002" data-status="stopped">
+              <td>002</td>
+              <td>Luxottica – Wink Product Push</td>
+              <td><span class="status stopped">Stopped</span></td>
+              <td>Not Available</td>
+              <td class="next-run">Not Scheduled</td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="schedule-btn">Schedule</button>
+                <button class="view-log-btn">View Logs</button>
+              </td>
+            </tr>
+            <tr data-id="003" data-status="stopped">
+              <td>003</td>
+              <td>Luxottica – Shopify Product Push</td>
+              <td><span class="status stopped">Stopped</span></td>
+              <td>Not Available</td>
+              <td class="next-run">Not Scheduled</td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="schedule-btn">Schedule</button>
+                <button class="view-log-btn">View Logs</button>
+              </td>
+            </tr>
+
+            <!-- Safilo services -->
+            <tr data-id="004" data-status="stopped">
+              <td>004</td>
+              <td>Safilo – NocoDB → Wink Inventory Sync</td>
+              <td><span class="status stopped">Stopped</span></td>
+              <td>Not Available</td>
+              <td class="next-run">Not Scheduled</td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="schedule-btn">Schedule</button>
+                <button class="view-log-btn">View Logs</button>
+              </td>
+            </tr>
+            <tr data-id="005" data-status="stopped">
+              <td>005</td>
+              <td>Safilo – Wink Product Push</td>
+              <td><span class="status stopped">Stopped</span></td>
+              <td>Not Available</td>
+              <td class="next-run">Not Scheduled</td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="schedule-btn">Schedule</button>
+                <button class="view-log-btn">View Logs</button>
+              </td>
+            </tr>
+            <tr data-id="006" data-status="stopped">
+              <td>006</td>
+              <td>Safilo – Shopify Product Push</td>
+              <td><span class="status stopped">Stopped</span></td>
+              <td>Not Available</td>
+              <td class="next-run">Not Scheduled</td>
+              <td class="controls">
+                <button class="start-btn">Start</button>
+                <button class="stop-btn" disabled>Stop</button>
+                <button class="schedule-btn">Schedule</button>
+                <button class="view-log-btn">View Logs</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- SCHEDULE MODAL -->
+  <div id="scheduleModal" class="modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong>Schedule Scraper</strong>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div>
+            <label>Scraper ID</label>
+            <input id="schedScraperId" type="text" readonly>
+          </div>
+          <div>
+            <label>Name</label>
+            <input id="schedScraperName" type="text" readonly>
+          </div>
         </div>
-
-        <!-- Buttons -->
-        <div class="nav-buttons" id="navMenu">
-            <button class="book-btn" onclick="location.href='booking.html'">Booking</button>
-            <button class="signup-btn" onclick="location.href='signup.html'">Sign Up</button>
+        <div class="form-row">
+          <div>
+            <label>Date</label>
+            <input id="schedDate" type="date">
+          </div>
+          <div>
+            <label>Time</label>
+            <input id="schedTime" type="time">
+          </div>
         </div>
-    </nav>
-
-    <div class="layout">
-
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <a href="index.html">Scrapers</a>
-            <a href="services.html" class="active">Services</a>
-            <a href="products.html">Products</a>
-            <a href="listing.html">Listing</a>
-            <a href="schedules.html">Schedules</a>
-            <a href="logs.html">Logs</a>
-            <a href="contact.html">Contact</a>
-        </aside>
-
-        <!-- MAIN CONTENT -->
-        <main class="content">
-            <h2>Service Scrapers</h2>
-            <div class="table-wrapper">
-                <table class="styled-table">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Service Name</th>
-                            <th>Status</th>
-                            <th>Last Run</th>
-                            <th>Next Run</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>201</td>
-                            <td>Web Hosting Service</td>
-                            <td><span class="status running">Running</span></td>
-                            <td>Today 4:20 PM</td>
-                            <td>Today 6:00 PM</td>
-                        </tr>
-                        <tr>
-                            <td>202</td>
-                            <td>Cloud Storage Service</td>
-                            <td><span class="status stopped">Stopped</span></td>
-                            <td>Today 3:00 PM</td>
-                            <td>Tomorrow 2:00 PM</td>
-                        </tr>
-                        <tr>
-                            <td>203</td>
-                            <td>Real Estate Service</td>
-                            <td><span class="status scheduled">Scheduled</span></td>
-                            <td>Today 3:00 PM</td>
-                            <td>Daily at 2:00 AM</td>
-                        </tr>
-                        <tr>
-                            <td>204</td>
-                            <td>Finance Service</td>
-                            <td><span class="status failed">Failed</span></td>
-                            <td>Today 1:10 PM</td>
-                            <td>--</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </main>
-
+        <div class="form-row">
+          <div>
+            <label>Frequency</label>
+            <select id="schedFreq">
+              <option value="one-time">One-time</option>
+              <option value="hourly">Hourly</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="custom">Custom (cron)</option>
+            </select>
+          </div>
+          <div>
+            <label>Timezone</label>
+            <input id="schedTz" type="text" value="Asia/Karachi" readonly>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Custom cron</label>
+            <input id="schedCron" type="text" placeholder="* * * * *" disabled>
+          </div>
+        </div>
+        <div class="error-msg" id="schedError"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="saveScheduleBtn">Save schedule</button>
+        <button id="cancelScheduleBtn">Cancel</button>
+      </div>
     </div>
-    <script>
-        function toggleMenu() {
-            document.getElementById("navMenu").classList.toggle("active");
-        }
-    </script>
+  </div>
 
+  <!-- SERVICE LOGS MODAL -->
+  <div id="serviceLogModal" class="modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong>Service Logs</strong>
+      </div>
+      <div class="modal-body" id="serviceLogBody">
+        <!-- Logs will be injected here -->
+      </div>
+      <div class="modal-footer">
+        <button id="closeServiceLogModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Schedule saved</div>
+
+  <script src="script.js"></script>
 </body>
-
 </html>
