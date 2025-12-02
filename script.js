@@ -1,7 +1,7 @@
 // ===================== TEMPORARY SCRAPER DATA =====================
 const scrapers = [
-    { id: "001", name: "Luxottica", status: "stopped", lastRun: "Not Available", nextRun: "Not Scheduled" },
-    { id: "002", name: "Safilo", status: "stopped", lastRun: "Not Available", nextRun: "Not Scheduled" }
+    { name: "Luxottica", status: "stopped", lastRun: "Not Available", nextRun: "Not Scheduled" },
+    { name: "Safilo", status: "stopped", lastRun: "Not Available", nextRun: "Not Scheduled" }
 ];
 
 // ===================== DETECT CURRENT PAGE =====================
@@ -32,7 +32,6 @@ function renderScrapers() {
         container.innerHTML += `
             <div class="scraper-card" data-id="${scraper.id}">
                 <h3>${scraper.name}</h3>
-                <p>ID: ${scraper.id}</p>
                 <p>Status: <span class="status ${scraper.status}">${scraper.status.toUpperCase()}</span></p>
                 <p>Last Run: ${scraper.lastRun}</p>
                 <p class="next-run">Next Run: ${scraper.nextRun}</p>
@@ -168,8 +167,8 @@ function showToast(message) {
 
 // ===================== LOGS PAGE =====================
 const logs = [
-    { id: "001", name: "Luxottica", status: "completed", timestamp: "Today 4:20 PM", error: "-" },
-    { id: "002", name: "Safilo", status: "failed", timestamp: "Today 3:50 PM", error: "Timeout Error" }
+    { name: "Luxottica", status: "completed", timestamp: "Today 4:20 PM", error: "-" },
+    { name: "Safilo", status: "failed", timestamp: "Today 3:50 PM", error: "Timeout Error" }
 ];
 
 function renderLogs() {
@@ -180,12 +179,11 @@ function renderLogs() {
     logs.forEach(log => {
         tbody.innerHTML += `
             <tr data-id="${log.id}">
-                <td>${log.id}</td>
                 <td>${log.name}</td>
                 <td><span class="status ${log.status}">${log.status.toUpperCase()}</span></td>
                 <td>${log.timestamp}</td>
                 <td>${log.error}</td>
-                <td><button class="view-log-btn">View</button></td>
+                <td><button class="view-log-btn">View logs</button></td>
             </tr>
         `;
     });
